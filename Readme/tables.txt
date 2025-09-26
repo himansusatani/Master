@@ -1,0 +1,48 @@
+----> First Create Database in phpmyadmin called chat_app
+
+----> Then click on that Database and go to SQL block from top menu and paste this 2 tables query and run one by one by clicking Go Button so tables will be created
+
+CREATE TABLE users (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    username VARCHAR(50) DEFAULT NULL,
+    email VARCHAR(100) DEFAULT NULL,
+    password VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    token VARCHAR(255) NOT NULL,
+    last_active DATETIME DEFAULT NULL,
+    profile_pic VARCHAR(255) DEFAULT NULL,
+    PRIMARY KEY (id),
+    KEY email (email)
+);
+
+CREATE TABLE messages (
+    id INT(11) NOT NULL AUTO_INCREMENT,
+    sender_id INT(11) NOT NULL,
+    receiver_id INT(11) NOT NULL,
+    message TEXT NOT NULL,
+    is_read TINYINT(1) DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY sender_id (sender_id),
+    KEY receiver_id (receiver_id)
+);
+
+----> Do every intructions carefully with no same names of tables databases, Otherwise it will give error.
+
+----> Put this folder in htdocs folder of XAMPP for executing PHP scripts.
+
+----> And put folder in htdocs as when you open chat_app folder it should contain all files and folders like auth, config, css, js, uploads, ajax etc
+
+----> Then run using XAMPP server and go to http://localhost/Chat_App/auth/login.php 
+
+
+
+--------> Important Instructions <--------
+
+!--- Don't Remove default_avatar.jpg image from uploads folder
+!--- Don't Remove any code from any file
+!--- Don't Change any file names and folder names
+!--- Don't Change any database and table names
+!--- Don't Change any column names of tables
+!--- Don't Change any variable names in any file
+!--- Don't Change any function names in any file
